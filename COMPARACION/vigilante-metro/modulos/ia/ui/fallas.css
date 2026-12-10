@@ -1,0 +1,78 @@
+/* Sección 2. Usa los tokens de color y espacio que define la página. */
+.fallas__resumen { margin: 0 0 var(--space-3); max-width: 64ch; font-size: 1.2rem; font-weight: 600; color: var(--marino); text-wrap: pretty; }
+.fallas__intro { margin: 0 0 var(--space-5); max-width: 72ch; color: var(--tinta-suave); }
+
+.fallas { width: 100%; min-width: 640px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.fallas th, .fallas td { padding: var(--space-4) var(--space-3); border-bottom: 1px solid var(--regla); text-align: left; vertical-align: middle; }
+.fallas thead th { font-family: var(--fuente-titular); font-size: 0.85rem; font-weight: 700; color: var(--azul); border-bottom: 2px solid var(--regla-fuerte); }
+.fallas tbody tr:hover { background: var(--niebla); }
+
+.fallas__rango { width: 2.5rem; font-family: var(--fuente-titular); font-weight: 800; color: var(--azul); }
+.fallas__nombre { display: block; font-weight: 700; color: var(--tinta); }
+.fallas__clase { display: block; font-size: 0.85rem; font-weight: 400; color: var(--tenue); }
+.fallas__donde { display: block; margin-top: 2px; font-size: 0.85rem; font-weight: 400; color: var(--tinta-suave); }
+.fallas__avisos { display: flex; align-items: flex-end; gap: var(--space-3); }
+.fallas__n { display: block; min-width: 3ch; padding-bottom: 14px; font-weight: 700; font-size: 1.05rem; }
+
+.mini-serie { display: flex; gap: 2px; height: 44px; align-items: flex-end; }
+.mini-serie__col { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; width: 20px; height: 100%; padding-bottom: 14px; cursor: default; outline: none; }
+.mini-serie__barra { display: block; width: 100%; border-radius: 4px 4px 0 0; background: var(--dato-2); }
+.mini-serie__col--pico .mini-serie__barra { background: var(--rojo); }
+.mini-serie__sem { position: absolute; bottom: 0; font-size: 0.68rem; line-height: 1; color: var(--tinta-suave); }
+.mini-serie__dato {
+  position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%);
+  padding: 3px 7px; border-radius: 6px; background: var(--tinta); color: var(--blanco);
+  font-size: 0.75rem; font-weight: 700; white-space: nowrap; pointer-events: none; opacity: 0; z-index: 2;
+}
+.mini-serie__col:hover .mini-serie__barra, .mini-serie__col:focus-visible .mini-serie__barra { background: var(--rojo-hondo); }
+.mini-serie__col:hover .mini-serie__dato, .mini-serie__col:focus .mini-serie__dato { opacity: 1; }
+
+.fallas__tendencia { white-space: nowrap; font-weight: 600; }
+.fallas__tendencia div { display: inline-flex; align-items: center; gap: 0.35em; }
+.fallas__flecha { width: 1em; height: 1em; flex: none; }
+.fallas__tendencia--creciente { color: var(--rojo-hondo); }
+.fallas__tendencia--decreciente { color: var(--azul); }
+.fallas__tendencia--estable { color: var(--tinta-suave); }
+
+.fallas__p div { display: grid; gap: 2px; }
+.fallas__p strong { font-family: var(--fuente-titular); font-size: 1.35rem; font-weight: 800; line-height: 1; color: var(--tinta); }
+.fallas__p span { font-size: 0.85rem; color: var(--tinta-suave); white-space: nowrap; }
+.fallas__pie { margin: var(--space-3) 0 0; max-width: 72ch; font-size: 0.88rem; color: var(--tenue); }
+
+.fallas__validacion { margin-top: var(--space-8); padding: var(--space-6); border-radius: var(--radio); background: var(--papel); }
+#modelo .fallas__validacion { margin: 0; padding: 0; background: none; }
+.fallas__metricas { overflow-x: auto; margin-block: var(--space-3); }
+.fallas__metricas table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.fallas__metricas th, .fallas__metricas td { padding: var(--space-2) var(--space-3); text-align: left; border-bottom: 1px solid var(--regla); }
+.fallas__metricas thead th { color: var(--azul); }
+.fallas__subtitulo { margin: 0 0 var(--space-2); font-size: var(--texto-titulo); color: var(--marino); }
+.fallas__acierto { margin: 0 0 var(--space-3); max-width: 40ch; font-size: 1.15rem; }
+.fallas__acierto strong { display: block; font: 800 clamp(2.2rem, 4vw, 3rem)/1 var(--fuente-titular); color: var(--tinta); }
+.fallas__explica { margin: 0 0 var(--space-3); max-width: 68ch; color: var(--tinta-suave); }
+.fallas__tecnico { margin: var(--space-4) 0 0; max-width: 68ch; font-size: 0.85rem; color: var(--tenue); }
+
+/* En pantallas angostas cada falla es una ficha y nada queda oculto a la derecha */
+@media (max-width: 720px) {
+  .fallas { min-width: 0; }
+  .fallas thead { display: none; }
+  .fallas, .fallas tbody, .fallas tr, .fallas th, .fallas td { display: block; }
+  .fallas tr { position: relative; padding: var(--space-4) 0 var(--space-4) var(--space-7); border-bottom: 1px solid var(--regla); }
+  .fallas th, .fallas td { padding: var(--space-1) 0; border: 0; }
+  .fallas__rango { position: absolute; left: 0; top: var(--space-4); }
+  .fallas td[data-etiqueta] { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--space-3); align-items: center; }
+  .fallas td[data-etiqueta]::before { content: attr(data-etiqueta); color: var(--tenue); font-family: var(--fuente); font-size: 0.9rem; font-weight: 400; }
+  .fallas__p div { display: flex; flex-wrap: wrap; gap: 0 var(--space-2); align-items: baseline; }
+  .fallas__p strong { white-space: nowrap; }
+  .fallas__avisos { gap: var(--space-2); }
+  .mini-serie__col { width: 14px; }
+}
+
+/* lo que dicen las descripciones, abierto a pedido */
+.fallas__detalle { margin-top: var(--space-2); font-size: 0.9rem; }
+.fallas__detalle summary { width: fit-content; cursor: pointer; font-weight: 600; color: var(--tinta-suave); text-decoration: underline dotted; text-underline-offset: 3px; }
+.fallas__detalle summary:focus-visible { outline: 3px solid var(--rojo); outline-offset: 2px; }
+.fallas__detalle[open] summary { margin-bottom: var(--space-2); }
+.fallas__tipos { display: grid; gap: var(--space-1); max-width: 46ch; margin: 0; padding: 0; list-style: none; }
+.fallas__tipos li { display: flex; justify-content: space-between; gap: var(--space-3); padding-bottom: 2px; border-bottom: 1px dotted rgb(23 41 95 / 0.25); font-weight: 400; }
+.fallas__ejemplos-titulo { margin: var(--space-3) 0 var(--space-1); font-weight: 700; }
+.fallas__ejemplos { display: grid; gap: var(--space-1); max-width: 60ch; margin: 0; padding-left: 1.1em; font-weight: 400; color: var(--tenue); overflow-wrap: anywhere; }

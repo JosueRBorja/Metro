@@ -1,0 +1,23 @@
+{
+  "stub": {"inicio": "2026-10-07", "semanas": 5},
+  "lectura": {
+    "invertir_fechas_nativas": ["DATOS SEMANALES_COMP.xlsx"]
+  },
+  "reportes": {
+    "electromecanica_provisional": [
+      "ASCENSORES", "ESCALERAS MECÁNICAS", "BATERIAS SANITARIAS",
+      "ILUMINACIÓN", "VENTILACIÓN", "CLIMATIZACIÓN", "PUERTAS AUTOMÁTICAS",
+      "PCI"
+    ],
+    "telecomunicaciones_provisional": [
+      "CCTV", "SISTEMA DE CONTROL DE ACCESO", "SISTEMA DE INFORMACIÓN AL VIAJERO"
+    ]
+  },
+  "mapa_mantenedor": {
+    "SEÑALIZACIÓN FERROVIARIA": "ALSTOM",
+    "MATERIAL RODANTE": "CAF",
+    "ENERGÍA": "SIEMENS",
+    "MIN": "EOMMT",
+    "SIR": "EOMMT"
+  }
+}

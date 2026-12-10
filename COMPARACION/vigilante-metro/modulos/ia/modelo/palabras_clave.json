@@ -1,0 +1,19 @@
+{
+  "_comentario": "Categorías de «Clase elemento» que usa el Metro para las fallas genéricas, con palabras que suelen aparecer en su descripción. El orden importa: en empate gana la categoría que aparece primero. Se puede reemplazar con la clave palabras_clave de data/calibracion.example.json.",
+  "EQUIPOS ELECTROMECÁNICOS": ["calentador", "bomba", "compresor", "ventilador", "motor", "tanque", "sensor", "boya", "sonda de nivel", "electroválvula", "presostato", "variador", "polipasto", "cilindro hidráulico"],
+  "INSTALACIONES ELÉCTRICAS": ["tomacorriente", "interruptor", "enchufe", "cable", "breaker", "tablero eléctrico", "sin energía", "catenaria", "arco eléctrico"],
+  "FILTRACIONES, HUMEDAD Y AGUA": ["filtración", "humedad", "fuga", "gotera", "goteo", "inundación", "empozamiento", "cámara bufa", "aliviadero"],
+  "FISURAS": ["fisura", "grieta", "cuarteadura"],
+  "VIDRIOS Y ACRÍLICOS": ["vidrio", "acrílico", "cristal", "ventana", "espejo", "vitrex"],
+  "ILUMINACIÓN": ["luminaria", "iluminación", "foco", "lámpara", "reflector"],
+  "PUERTAS CORTAVIENTOS": ["cortaviento", "rompeviento"],
+  "PUERTAS, CERRADURAS Y ACCESOS": ["puerta", "cerradura", "cerrojo", "chapa", "bisagra", "llave", "candado", "manija", "picaporte", "torniquete", "compuerta", "portón", "banda de seguridad"],
+  "PASAMANOS, ESCALERAS Y ACCESIBILIDAD": ["pasamanos", "escalera", "faldón", "peldaño", "rampa", "baranda", "cepillo"],
+  "VÍA Y SUPERESTRUCTURA FERROVIARIA": ["aguja", "bretelle", "ocupación intempestiva", "riel", "carril", "durmiente", "balasto", "desvío", "movimiento transversal", "topera", "baliza", "circuito de vía"],
+  "PISOS, BALDOSAS Y REVESTIMIENTOS": ["baldosa", "piso", "revestimiento", "porcelanato", "cerámica", "zócalo"],
+  "INSTALACIONES SANITARIAS": ["baño", "sanitario", "lavabo", "lavamanos", "inodoro", "urinario", "desagüe", "grifo", "grifería"],
+  "LIMPIEZA": ["limpieza", "basura", "sumidero", "canaleta", "drenaje", "rejilla", "residuo", "maleza", "sucio", "pluvial", "obstrucción", "sedimento", "canalón", "cubeto"],
+  "SEÑALÉTICA Y SEÑALIZACIÓN": ["señalética", "letrero", "rótulo", "señalización", "fotoluminiscente"],
+  "MOBILIARIO Y EQUIPAMIENTO": ["cartelera", "mobiliario", "silla", "banca", "escritorio", "casillero", "armario", "extintor", "cajetín", "bolardo"],
+  "INFRAESTRUCTURA CIVIL": ["fachada", "pared", "muro", "techo", "cielo raso", "columna", "soporte", "enlucido", "pintura", "cerramiento", "malla", "arqueta", "caja de registro"]
+}

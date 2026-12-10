@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vigilante Metro | Supervisión de mantenedores</title>
+  <link rel="preload" href="vendor/fuentes/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" type="image/svg+xml" href="marca.svg">
+  <link rel="stylesheet" href="estilos.css?v=recorrido-2">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="barra">
+    <nav class="barra__capsula" aria-label="Secciones">
+      <a class="barra__marca" href="#pronostico">
+        <img class="barra__simbolo" src="marca.svg" alt="" width="30" height="30">
+        <span>Vigilante Metro</span>
+        <span class="barra__producto">Supervisión de mantenedores</span>
+      </a>
+      <div class="barra__vistas">
+        <a class="barra__enlace" href="#pronostico" aria-controls="pronostico" aria-current="page">Pronóstico</a>
+        <a class="barra__enlace" href="#mantenedores" aria-controls="mantenedores">Mantenedores</a>
+        <a class="barra__enlace" href="#asistente" aria-controls="asistente">Asistente IA</a>
+        <a class="barra__enlace" href="#ingresar" aria-controls="ingresar">Ingresar datos</a>
+        <a class="barra__enlace" href="#modelo" aria-controls="modelo">Modelo</a>
+      </div>
+      <span class="modo" id="modo" hidden></span>
+    </nav>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+
+
+    <div data-portada>
+      <section class="portada" aria-labelledby="titular">
+        <div class="portada__lamina" aria-hidden="true">
+          <canvas class="portada__puntos"></canvas>
+          <div class="via">
+            <svg class="tren" viewBox="0 0 1200 120">
+              <defs>
+                <g id="coche">
+                  <path d="M30 8 H560 V96 H30 Z" fill="#f4f4f2"/>
+                  <path d="M30 70 L70 58 L110 72 L160 56 L205 70 L250 57 L300 72 L345 58 L395 70 L440 56 L490 71 L530 59 L560 66 V96 H30 Z" fill="#e52330"/>
+                  <path d="M70 58 L110 72 L160 56 L130 96 H80 Z M205 70 L250 57 L300 72 L270 96 H220 Z M345 58 L395 70 L440 56 L410 96 H360 Z" fill="#b3121f"/>
+                  <path d="M490 71 L530 59 L560 66 V96 H505 Z" fill="#f0525d"/>
+                  <rect x="104" y="28" width="26" height="62" rx="4" fill="#17295f"/><rect x="134" y="28" width="26" height="62" rx="4" fill="#17295f"/>
+                  <rect x="192" y="30" width="66" height="30" rx="5" fill="#17295f"/>
+                  <rect x="290" y="28" width="26" height="62" rx="4" fill="#17295f"/><rect x="320" y="28" width="26" height="62" rx="4" fill="#17295f"/>
+                  <rect x="378" y="30" width="66" height="30" rx="5" fill="#17295f"/>
+                  <rect x="476" y="28" width="26" height="62" rx="4" fill="#17295f"/><rect x="506" y="28" width="26" height="62" rx="4" fill="#17295f"/>
+                </g>
+              </defs>
+              <use href="#coche" x="20"/>
+              <path d="M14 34 Q18 8 50 8 H70 V96 H22 Q12 70 14 34 Z" fill="#f4f4f2"/>
+              <path d="M22 72 L46 64 L70 70 V96 H24 Z" fill="#e52330"/>
+              <path d="M24 26 Q28 18 42 18 H64 V42 H22 Z" fill="#17295f"/>
+              <circle cx="24" cy="80" r="3" fill="#fff8d6"/>
+              <rect x="580" y="8" width="28" height="88" fill="#0f1d45"/>
+              <use href="#coche" transform="translate(1188 0) scale(-1 1)"/>
+              <path d="M1186 34 Q1182 8 1150 8 H1130 V96 H1178 Q1188 70 1186 34 Z" fill="#f4f4f2"/>
+              <path d="M1178 72 L1154 64 L1130 70 V96 H1176 Z" fill="#e52330"/>
+              <path d="M1176 26 Q1172 18 1158 18 H1136 V42 H1178 Z" fill="#17295f"/>
+              <circle cx="1176" cy="80" r="3" fill="#fff8d6"/>
+              <rect x="18" y="96" width="1164" height="8" rx="2" fill="#0f1d45"/>
+              <g fill="#0f1d45"><circle cx="90" cy="108" r="8"/><circle cx="160" cy="108" r="8"/><circle cx="440" cy="108" r="8"/><circle cx="510" cy="108" r="8"/><circle cx="690" cy="108" r="8"/><circle cx="760" cy="108" r="8"/><circle cx="1040" cy="108" r="8"/><circle cx="1110" cy="108" r="8"/></g>
+            </svg>
+            <span class="via__riel"></span>
+          </div>
+        </div>
+        <div class="portada__bolsillo portada__bolsillo--titular">
+          <h1 class="portada__titular" id="titular">¿Qué mantenedor atiende más rápido?</h1>
+        </div>
+        <div class="portada__bolsillo portada__bolsillo--accion">
+          <p class="portada__bajada" id="bajada">Consulta qué fallas podrían repetirse en la Primera Línea durante las próximas dos semanas.</p>
+          <div class="portada__acciones">
+            <a class="boton boton--principal boton--grande" href="#asistente">Hacer una pregunta</a>
+            <a class="boton boton--punteado boton--grande" href="#t-descargas">Bajar la entrega</a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="filtros-compartidos">
+      <div class="control">
+        <fieldset class="selector" id="selector">
+          <legend class="selector__leyenda">Mantenedor</legend>
+          <div class="selector__opciones"></div>
+        </fieldset>
+        <p class="selector__sistemas" id="sistemas" aria-live="polite"></p>
+        <p class="filtros__activos" id="filtros-activos" aria-live="polite" hidden>
+          Filtrado: <span></span>
+          <button type="button" class="filtros__quitar">Quitar filtros</button>
+        </p>
+      </div>
+
+      <form class="filtros" id="filtros" aria-label="Filtrar por falla, estación y periodo">
+        <label class="filtros__campo filtros__campo--ancho"><span>Falla</span><select name="falla"></select></label>
+        <label class="filtros__campo"><span>Estación</span><select name="estacion"></select></label>
+        <label class="filtros__campo"><span>Semana</span><select name="semana"></select></label>
+        <label class="filtros__campo"><span>Desde</span><input type="date" name="desde"></label>
+        <label class="filtros__campo"><span>Hasta</span><input type="date" name="hasta"></label>
+        <button type="reset" class="boton boton--punteado filtros__limpiar">Limpiar</button>
+      </form>
+    </div>
+
+    <div class="vista" id="pronostico" data-vista>
+      <section id="estaciones" aria-labelledby="titulo-estaciones">
+        <h2 id="titulo-estaciones">Línea 1, de Quitumbe a El Labrador</h2>
+        <div class="seccion__cuerpo" data-modulo="./secciones/recorrido.js"></div>
+      </section>
+      <section class="seccion" aria-labelledby="t-fallas">
+        <h2 class="seccion__titulo" id="t-fallas">Fallas que se repiten</h2>
+        <p class="seccion__entrada">Dónde y a qué hora se repiten las fallas, y cuáles podrían volver en las próximas dos semanas.</p>
+        <div class="seccion__cuerpo" data-modulo="/modulos/ia/ui/fallas.js"></div>
+      </section>
+
+      <p class="vista__accion"><a class="boton boton--punteado" href="#modelo">Ver validación del pronóstico</a></p>
+    </div>
+
+    <div class="vista" id="mantenedores" data-vista hidden>
+      <section class="seccion" aria-labelledby="t-tiempos">
+        <h1 class="seccion__titulo" id="t-tiempos">Tiempos de atención</h1>
+        <p class="seccion__entrada">Cuando algo falla en el Metro se crea una orden de trabajo. Aquí se ve cuánto tarda cada mantenedor en empezar a atenderla y en terminarla, semana a semana.</p>
+        <p class="vista__accion"><a class="boton boton--punteado" href="#t-descargas">Ir a las descargas</a></p>
+        <div class="seccion__cuerpo" data-modulo="./secciones/tiempos.js"></div>
+      </section>
+
+      <section class="seccion seccion--hallazgo" aria-labelledby="t-hallazgo">
+        <h2 class="seccion__titulo" id="t-hallazgo">Qué tan creíbles son los tiempos</h2>
+        <p class="seccion__entrada">Antes de comparar mantenedores hay que confiar en los datos. Aquí se revisan dos cosas que pueden distorsionar los tiempos.</p>
+        <div class="seccion__cuerpo" data-modulo="./secciones/hallazgo.js"></div>
+      </section>
+
+      <section class="cierre" aria-labelledby="t-descargas">
+        <div class="cierre__promesa">
+          <h2 class="cierre__titulo" id="t-descargas">Toda la entrega en un archivo.</h2>
+          <p>Los libros Excel y los informes Word salen de los mismos datos de esta página. La primera descarga tarda unos segundos.</p>
+          <a class="boton boton--principal boton--grande" data-archivo="todo" download>Descargar todo</a>
+        </div>
+        <ul class="archivos">
+          <li class="archivo">
+            <span class="archivo__tipo archivo__tipo--excel">XLSX</span>
+            <div>
+              <h3 class="archivo__nombre">Fallas por sistema</h3>
+              <p class="archivo__detalle">Ocho libros (SIR, MIN, ALSTOM, CAF, SIEMENS y tres del resto) con los avisos de cada semana, el pronóstico y la hoja de análisis.</p>
+            </div>
+            <a class="boton boton--punteado" data-archivo="fallas" download>Bajar .zip</a>
+          </li>
+          <li class="archivo">
+            <span class="archivo__tipo archivo__tipo--excel">XLSX</span>
+            <div>
+              <h3 class="archivo__nombre">Tiempos de <span id="nombre-mantenedor">todos los mantenedores</span></h3>
+              <p class="archivo__detalle">Respuesta, ejecución y atención por semana y prioridad. Cambia con el mantenedor elegido arriba.</p>
+            </div>
+            <a class="boton boton--punteado" data-archivo="mantenedores" download>Bajar</a>
+          </li>
+          <li class="archivo">
+            <span class="archivo__tipo archivo__tipo--word">DOCX</span>
+            <div>
+              <h3 class="archivo__nombre">Informe de tiempos</h3>
+              <p class="archivo__detalle">Promedios y medianas de cada mantenedor, y lo que dicen las cifras.</p>
+            </div>
+            <a class="boton boton--punteado" data-archivo="informe-tiempos" download>Bajar</a>
+          </li>
+          <li class="archivo">
+            <span class="archivo__tipo archivo__tipo--word">DOCX</span>
+            <div>
+              <h3 class="archivo__nombre">Informe de fallas y pronósticos</h3>
+              <p class="archivo__detalle">Las fallas que más se repiten, su probabilidad para las próximas semanas y las recomendaciones.</p>
+            </div>
+            <a class="boton boton--punteado" data-archivo="informe-fallas" download>Bajar</a>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="vista" id="asistente" data-vista hidden>
+      <section class="seccion" aria-labelledby="t-preguntas">
+        <h1 class="seccion__titulo" id="t-preguntas">Pregunte lo que quiera</h1>
+        <p class="seccion__entrada">Escriba una pregunta o toque un ejemplo. Responde sobre tiempos de atención, fallas que se repiten y su predicción, qué tan creíbles son los datos e incidentes, con reglas sobre los datos cargados y sin servicios externos.</p>
+        <div class="seccion__cuerpo" data-modulo="./secciones/preguntas.js"></div>
+      </section>
+
+      <section class="seccion" aria-labelledby="t-incidentes">
+        <h2 class="seccion__titulo" id="t-incidentes">Incidentes de la operación</h2>
+        <p class="seccion__entrada">Los informes diarios del operador, leídos y clasificados: qué falló, en qué tren o equipo, dónde, de qué empresa, cuánto atrasó los viajes y qué se repite.</p>
+        <div class="seccion__cuerpo" data-modulo="./secciones/incidentes.js"></div>
+      </section>
+    </div>
+
+    <div class="vista" id="ingresar" data-vista hidden>
+      <section class="seccion datos" aria-labelledby="t-datos">
+        <h1 class="seccion__titulo" id="t-datos">Ingresar datos</h1>
+        <p class="seccion__entrada">Sube un libro de órdenes de trabajo con el mismo formato del Metro, o un informe diario en PDF, y la página, los Excel y los informes se recalculan solos. Si alguien edita un libro en la carpeta de datos, también se actualiza en unos segundos.</p>
+        <div class="seccion__cuerpo">
+          <div class="datos__bloque">
+            <h3 class="datos__subtitulo">Subir un libro</h3>
+            <p class="datos__ayuda">Libro .xlsx con las columnas de fecha y hora de falla, inicio y fin, o informe diario en .pdf; hasta 25 MB cada uno. Se pueden elegir varios a la vez.</p>
+            <label class="boton boton--principal datos__archivo">
+              <input type="file" id="datos-archivo" multiple accept=".xlsx,.pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/pdf">
+              Elegir archivos
+            </label>
+            <p class="datos__estado" id="datos-estado" role="status" aria-live="polite"></p>
+            <div class="datos__revision" id="datos-revision" role="status" aria-live="polite" hidden></div>
+            <div class="datos__agregados" id="datos-agregados" hidden>
+              <p class="datos__ayuda">Archivos agregados: <span id="datos-lista"></span></p>
+              <button type="button" class="boton boton--punteado" id="datos-quitar">Quitar los datos agregados</button>
+            </div>
+          </div>
+          <div class="datos__bloque datos__bloque--escenarios" hidden>
+            <h3 class="datos__subtitulo">Probar un escenario</h3>
+            <p class="datos__ayuda">Semanas inventadas que se suman a los datos cargados, para ver cómo cambiarían los tiempos y las fallas. Se quitan con «Quitar los datos agregados».</p>
+            <ul class="escenarios" id="escenarios" aria-label="Escenarios hipotéticos"></ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="vista" id="modelo" data-vista hidden>
+      <section class="seccion" aria-labelledby="t-modelo">
+        <h1 class="seccion__titulo" id="t-modelo">Validación del pronóstico</h1>
+        <p class="seccion__entrada">Compara la precisión de la primera y la segunda semana para el mantenedor y el periodo seleccionados.</p>
+        <div class="seccion__cuerpo" data-modulo="/modulos/ia/ui/fallas.js" data-exportacion="modelo"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <p>Fuente: órdenes de trabajo, avisos de falla e informes diarios de operación de la Primera Línea del Metro de Quito.</p>
+    <p id="aviso-datos" hidden>Datos generados para pruebas, no son del Metro.</p>
+    <p>El combo que no se deja, Hackatón 2026. Proyecto de hackatón, sin vínculo oficial con el Metro.</p>
+  </footer>
+
+  <script src="vendor/chart.umd.min.js"></script>
+  <script type="module" src="carcasa.js?v=recorrido-2"></script>
+</body>
+</html>
